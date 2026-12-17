@@ -8,19 +8,23 @@ namespace Ecommerce_Cart_Practice
         static readonly decimal standardShippingFee = 49.90m;
         static void Main(string[] args)
         {
-
-            Console.WriteLine("Enter the cart total:");
-
-            if (decimal.TryParse(Console.ReadLine(), System.Globalization.NumberStyles.Number, CultureInfo.InvariantCulture,
-                out decimal cartTotal) && cartTotal > 0)
+            List<decimal> prices = new List<decimal> { 120.50m, 85.00m, 310.00m };
+            decimal totalPrices = 0;
+            foreach (decimal price in prices)
             {
-                decimal shippingFee = CalculateShippingFee(cartTotal);
-                decimal totalAmount = shippingFee + cartTotal;
+                totalPrices += price;
+
+            }
+
+            if (totalPrices > 0)
+            {
+                decimal shippingFee = CalculateShippingFee(totalPrices);
+                decimal totalAmount = shippingFee + totalPrices;
                 Console.WriteLine($"Your shipping fee is {shippingFee} TL. Total amount: {totalAmount}.");
             }
             else
             {
-                Console.WriteLine("Invalid input!");
+                Console.WriteLine("Cart is empty or invalid total!");
             }
         }
         public static decimal CalculateShippingFee(decimal totalAmount)
