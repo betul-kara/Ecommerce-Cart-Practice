@@ -8,25 +8,55 @@ namespace Ecommerce_Cart_Practice
         static readonly decimal standardShippingFee = 49.90m;
         static void Main(string[] args)
         {
-            List<decimal> prices = new List<decimal> { 120.50m, 85.00m, 310.00m };
-            decimal totalPrices = 0;
-            foreach (decimal price in prices)
-            {
-                totalPrices += price;
 
-            }
+            ECommerceCartProgress();
 
-            if (totalPrices > 0)
+        }
+
+        private static void ECommerceCartProgress()
+        {
+            List<decimal> prices = new List<decimal> { };
+            while (true)
             {
-                decimal shippingFee = CalculateShippingFee(totalPrices);
-                decimal totalAmount = shippingFee + totalPrices;
-                Console.WriteLine($"Your shipping fee is {shippingFee} TL. Total amount: {totalAmount}.");
+                Console.WriteLine("Sepete ürün ekleyiniz: (Çıkmak için 'done' yazın!)");
+                var enteredPrice = Console.ReadLine();
+                if (enteredPrice.Trim().ToLower() != "done")
+                {
+                    if (decimal.TryParse(enteredPrice, System.Globalization.NumberStyles.Number,
+                        CultureInfo.InvariantCulture, out decimal newPrice) && newPrice > 0)
+                    {
+                        prices.Add(newPrice);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Please do right!");
+                    }
+                }
+                else
+                { break; }
             }
-            else
+            decimal totalPrice = CalculateCartTotal(prices);
+            decimal shippingFee = CalculateShippingFee(totalPrice);
+            decimal totalAmount = GetTotalAmount(totalPrice, shippingFee);
+            DisplayTotalAmount(totalPrice, shippingFee, totalAmount);
+        }
+
+        private static void DisplayTotalAmount(decimal totalPrice, decimal shippingFee, decimal totalAmount)
+        {
+            if (totalPrice <= 0)
             {
                 Console.WriteLine("Cart is empty or invalid total!");
+                return;
             }
+
+            Console.WriteLine($"Your shipping fee is {shippingFee} TL. Total amount: {totalAmount}.");
         }
+
+        private static decimal GetTotalAmount(decimal totalPrice, decimal shippingFee)
+        {
+            return shippingFee + totalPrice;
+        }
+
         public static decimal CalculateShippingFee(decimal totalAmount)
         {
             if (totalAmount >= freeShippingLimit)
@@ -34,6 +64,17 @@ namespace Ecommerce_Cart_Practice
                 return 0;
             }
             return standardShippingFee;
+        }
+
+        public static decimal CalculateCartTotal(List<decimal> prices)
+        {
+            decimal totalPrices = 0;
+            foreach (decimal price in prices)
+            {
+                totalPrices += price;
+            }
+            return totalPrices;
+
         }
     }
 }
